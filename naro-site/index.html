@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naro ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void: #0a1412;
+    --teal-deep: #123832;
+    --teal-mid: #1c4c45;
+    --gold: #e3ab5a;
+    --gold-soft: rgba(227,171,90,0.35);
+    --cream: #f5ecdb;
+    --cream-dim: rgba(245,236,219,0.72);
+    --iron: rgba(245,236,219,0.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-void);
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold-soft);color:var(--cream);}
+
+  /* ---------- Railing motif (signature element) ---------- */
+  .railing{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    opacity:0.5;
+  }
+  .railing span{
+    width:2px;
+    background:var(--iron);
+  }
+  .railing.small span{height:28px;}
+  .railing.tiny span{height:14px;}
+
+  /* ---------- Cover / tap to open ---------- */
+  #cover{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:radial-gradient(ellipse at 50% 20%, #1a2f2b 0%, #0a1412 70%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    cursor:pointer;
+    transition:opacity 1.1s ease, visibility 1.1s ease;
+  }
+  #cover.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .glow-dot{
+    position:absolute;
+    border-radius:50%;
+    background:var(--gold);
+    filter:blur(1px);
+    opacity:0.55;
+    animation:flicker 3.5s ease-in-out infinite;
+  }
+  @keyframes flicker{
+    0%,100%{opacity:0.35;}
+    50%{opacity:0.75;}
+  }
+  .cover-eyebrow{
+    font-family:'Jost';
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.7rem;
+    color:var(--cream-dim);
+    margin-bottom:22px;
+  }
+  .cover-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(2.6rem, 9vw, 5rem);
+    font-weight:600;
+    color:var(--gold);
+    margin-bottom:28px;
+  }
+  .cover-hint{
+    font-size:0.85rem;
+    color:var(--cream-dim);
+    border:1px solid var(--iron);
+    padding:12px 28px;
+    border-radius:100px;
+    letter-spacing:0.06em;
+  }
+  .cover-hint svg{vertical-align:-3px;margin-right:8px;}
+
+  /* ---------- Section 1: message ---------- */
+  .msg-section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:14vh 8vw 12vh;
+    text-align:center;
+    position:relative;
+  }
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:26px;
+  }
+  .msg-text{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.15rem, 2.6vw, 1.65rem);
+    line-height:2;
+    color:var(--cream);
+    max-width:760px;
+    white-space:pre-line;
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:6vh;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    color:var(--cream-dim);
+    font-size:0.68rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,8px);}
+  }
+
+  /* ---------- Photo pinned section ---------- */
+  .photo-pin{
+    position:relative;
+  }
+  .photo-fixed{
+    position:sticky;
+    top:0;
+    height:100vh;
+    width:100%;
+    background-image:linear-gradient(180deg, rgba(10,20,18,0.35) 0%, rgba(10,20,18,0.55) 55%, rgba(10,20,18,0.92) 100%), url('assets/photo.jpg');
+    background-size:cover;
+    background-position:center 25%;
+    z-index:0;
+  }
+  .photo-caption{
+    position:absolute;
+    bottom:8vh;
+    width:100%;
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.3rem;
+    color:var(--cream);
+    letter-spacing:0.02em;
+    z-index:2;
+  }
+
+  /* ---------- Videos section (scrolls over the pinned photo) ---------- */
+  .videos-wrap{
+    position:relative;
+    z-index:1;
+    margin-top:-100vh;
+    padding-top:100vh;
+  }
+  .video-block{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:8vh 6vw;
+  }
+  .video-frame{
+    width:min(320px, 78vw);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,0.55), 0 0 0 1px var(--iron);
+    background:#000;
+  }
+  .video-frame video{
+    width:100%;
+    display:block;
+  }
+  .video-num{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color:var(--gold);
+    font-size:0.95rem;
+    margin-top:22px;
+    letter-spacing:0.08em;
+  }
+
+  /* ---------- Closing section ---------- */
+  .closing{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:14vh 8vw 10vh;
+    background:linear-gradient(180deg, rgba(10,20,18,0.92) 0%, var(--bg-void) 30%);
+  }
+  .closing-msg{
+    font-family:'Jost';
+    font-weight:300;
+    font-size:clamp(1rem, 2.2vw, 1.2rem);
+    line-height:1.9;
+    color:var(--cream);
+    max-width:620px;
+  }
+  .closing-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(2rem, 6vw, 3.2rem);
+    color:var(--gold);
+    margin-top:34px;
+    margin-bottom:6px;
+  }
+  .closing-sub{
+    font-size:0.78rem;
+    letter-spacing:0.15em;
+    color:var(--cream-dim);
+    text-transform:uppercase;
+    margin-top:14px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .glow-dot, .scroll-cue{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div id="cover">
+  <div class="cover-eyebrow">a little something for</div>
+  <div class="cover-title">Naro</div>
+  <div class="cover-hint">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5ecdb" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+    tap to open
+  </div>
+</div>
+
+<!-- Message -->
+<section class="msg-section">
+  <div class="eyebrow">from Marlin</div>
+  <p class="msg-text">El kasa bd2t lma konty zy 3dtk zaryfa m3 el nas ely mt3rfha4 w at3rfty 3laya 3la el slm w b3dyha krrty t offer ank tnamy m3aya fi nfs el oda m32nk msh bt7by tnamy m3 7d asln w b3dha 7wlty t7fzy 3la 7aga 3abyta asmha privacy w lakn 3la meen mafish el klam dh w mn hna bd2t kastna ely mtmna4 anha t5ls abdn ♥️♥️
+
+Wagodk gnby kant aktr 7aga mhwna 3laya 7yaty kolha msh bs el 8orba anty msh bs konty bl mazlty w hatfdly dyman awal 7d bygy fi dma8yma btzn2 fi ay 7aga aw b7tas swa b7tag mnk tl72yny w t3mlili 7aga aw tkony mwgoda 3ashany ka support m3nwy aw kda w mabsota awy any 2ablt 7d zyk fi 7yaty w bgd anty mo5tlfa gdn 3n ay 7d at3rft 3leh abl kda anty 4bhy w msh 4bhy fi nfs el wa2t w 72y2y ana br8m korhy ll kolya bs lw rg3 bya el zamn ha5tar nfs el try2 bs 3ashan a4ofk w at3rf 3laky tany b kol el tfasyl b kol 5na2tna abl el mwakf el 7lwa ely bna w a5yrn a7b 22olk kol sana w anty typa ya a8la 7aga 7asltly fi 7yaty w atmna tkon sana 7lwa w t722y kol ely nfsk fih mn kol alpi bgd ♥️♥️</p>
+  <div class="scroll-cue">
+    <span>keep scrolling</span>
+    <div class="railing tiny"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<!-- Photo pinned + videos scrolling over it -->
+<div class="photo-pin">
+  <div class="photo-fixed">
+    <div class="photo-caption">us, always</div>
+  </div>
+
+  <div class="videos-wrap">
+
+    <div class="video-block">
+      <div class="video-frame">
+        <video playsinline muted loop autoplay preload="metadata">
+          <source src="videos/video1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-num">one</div>
+    </div>
+
+    <div class="video-block">
+      <div class="video-frame">
+        <video playsinline muted loop autoplay preload="metadata">
+          <source src="videos/video2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-num">two</div>
+    </div>
+
+    <div class="video-block">
+      <div class="video-frame">
+        <video playsinline muted loop autoplay preload="metadata">
+          <source src="videos/video3.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-num">three</div>
+    </div>
+
+    <div class="closing">
+      <div class="railing small" style="margin-bottom:34px;"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="closing-msg">It's Marlin. I know I'm late saying this, and I'm sorry for that — but happy birthday, Naro. I love you so much, more than I say out loud. I hope this little page, and every silly video in it, cheers you up even for a minute.</p>
+      <div class="closing-title">Happy Birthday, Naro</div>
+      <div class="closing-sub">24 years of you · 🎂 ♥</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const cover = document.getElementById('cover');
+  let started = false;
+
+  function openSite(){
+    if(started) return;
+    started = true;
+    cover.classList.add('hidden');
+    document.querySelectorAll('video').forEach(v=>{ v.play().catch(()=>{}); });
+  }
+
+  cover.addEventListener('click', openSite);
+  cover.addEventListener('touchstart', openSite, {passive:true});
+
+  // scatter ambient glow dots on cover, echoing the string lights in the photo
+  const dotCount = 10;
+  for(let i=0;i<dotCount;i++){
+    const d = document.createElement('div');
+    d.className = 'glow-dot';
+    const size = 2 + Math.random()*4;
+    d.style.width = size+'px';
+    d.style.height = size+'px';
+    d.style.left = Math.random()*100+'%';
+    d.style.top = Math.random()*100+'%';
+    d.style.animationDelay = (Math.random()*3)+'s';
+    cover.appendChild(d);
+  }
+</script>
+
+</body>
+</html>
